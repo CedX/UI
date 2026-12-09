@@ -77,6 +77,13 @@ type SortTests() =
     sort.Contains "foo" |> Should.beFalse
 
   [<TestMethod>]
+  member _.GetIcon() =
+    let sort = Sort ["ID", Descending; "Name", Ascending]
+    sort.GetIcon "ID" |> Should.be "arrow_downward"
+    sort.GetIcon "Name" |> Should.be "arrow_upward"
+    sort.GetIcon "foo" |> Should.be "swap_vert"
+
+  [<TestMethod>]
   member _.IndexOf() =
     let sort = Sort ["ID", Descending; "Name", Ascending]
     sort.IndexOf "ID" |> Should.be 0
