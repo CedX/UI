@@ -31,7 +31,7 @@ type FSharpUnionTests() =
   member _.Parse() =
     FSharpUnion.Parse<TestUnion>("Middle", ignoreCase = false) |> Should.be Middle
     FSharpUnion.Parse<TestUnion>("mIDDLE", ignoreCase = true) |> Should.be Middle
-    (fun () -> FSharpUnion.Parse<TestUnion>("mIDDLE", ignoreCase = false) |> ignore<TestUnion>) |> Should.throw<InvalidOperationException>
+    Should.throw<InvalidOperationException> (fun () -> FSharpUnion.Parse<TestUnion>("mIDDLE", ignoreCase = false) |> ignore<TestUnion>)
 
   [<TestMethod>]
   member _.TryParse() =
