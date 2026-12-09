@@ -17,7 +17,7 @@ module DateTimeExtensions =
 
 /// Provides extension members for dates and times.
 [<Extension>]
-type StringExtensions =
+type DateTimeExtensions =
 
   /// Gets the quarter corresponding to the specified date.
   [<Extension>]

@@ -37,7 +37,9 @@ type Pagination() =
 
   /// The last page index.
   [<JsonIgnore>]
-  member this.LastPageIndex: int = if this.TotalItemCount > 0 then this.TotalItemCount / this.ItemsPerPage else 0
+  member this.LastPageIndex: int =
+    if this.TotalItemCount = 0 then 0
+    else double this.TotalItemCount / double this.ItemsPerPage - 1.0 |> ceil |> int
 
   /// The data limit.
   [<JsonIgnore>]
