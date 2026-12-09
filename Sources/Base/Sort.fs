@@ -1,9 +1,11 @@
 namespace Belin.UI
 
+open System
+open System.Collections.Generic
 open System.Text.Json.Serialization
 
 /// Specifies the direction of a sorted property.
-[<JsonConverter(typeof<JsonStringEnumConverter>)>]
 type SortDirection =
-  | Ascending = 1
-  | Descending = 2
+  | [<JsonPropertyName "Ascending">] Ascending
+  | [<JsonPropertyName "Descending">] Descending
+

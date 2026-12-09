@@ -14,5 +14,6 @@ type PaginatedList<'T> = {
 module PaginatedList =
 
   /// Creates an empty paginated list.
+  [<CompiledName "Empty">]
   let empty<'T> (itemsPerPage: int): PaginatedList<'T> =
     { Items = List.empty<'T>; Pagination = Pagination(ItemsPerPage = itemsPerPage) }

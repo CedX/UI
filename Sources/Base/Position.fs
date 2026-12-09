@@ -1,25 +1,26 @@
 namespace Belin.UI
 
 open System.Runtime.CompilerServices
+open System.Text.Json.Serialization
 
 /// Defines the position of an element.
 type Position =
-  | TopStart
-  | TopCenter
-  | TopEnd
-  | MiddleStart
-  | MiddleCenter
-  | MiddleEnd
-  | BottomStart
-  | BottomCenter
-  | BottomEnd
+  | [<JsonPropertyName "TopStart">] TopStart
+  | [<JsonPropertyName "TopCenter">] TopCenter
+  | [<JsonPropertyName "TopEnd">] TopEnd
+  | [<JsonPropertyName "MiddleStart">] MiddleStart
+  | [<JsonPropertyName "MiddleCenter">] MiddleCenter
+  | [<JsonPropertyName "MiddleEnd">] MiddleEnd
+  | [<JsonPropertyName "BottomStart">] BottomStart
+  | [<JsonPropertyName "BottomCenter">] BottomCenter
+  | [<JsonPropertyName "BottomEnd">] BottomEnd
 
 /// Provides extension members for element positions.
 [<AutoOpen>]
 module PositionExtensions =
   type Position with
 
-    /// The CSS class of this context.
+    /// The CSS class of this position.
     member this.CssClass: string =
       match this with
       | TopStart -> "top-0 start-0"
@@ -36,6 +37,6 @@ module PositionExtensions =
 [<Extension>]
 type PositionExtensions =
 
-  /// The CSS class of this context.
+  /// Gets the CSS class of the specified position.
   [<Extension>]
   static member CssClass(this: Position) = this.CssClass

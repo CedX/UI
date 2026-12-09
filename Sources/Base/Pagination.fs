@@ -51,6 +51,7 @@ type Pagination() =
 module Pagination =
 
   /// Creates a new pagination from the specified query.
+  [<CompiledName "OfQuery">]
   let ofQuery (maxItemsPerPage: int) (query: IDictionary<string, string|null>): Pagination =
     let parseInt (key: string) (defaultValue: int): int =
       let numericString =
@@ -66,6 +67,7 @@ module Pagination =
       ItemsPerPage = min maxItemsPerPage (parseInt "PerPage" 25))
 
   /// Creates a new pagination from the specified query string.
+  [<CompiledName "OfQueryString">]
   let ofQueryString (maxItemsPerPage: int) (query: string): Pagination =
     let queryString = HttpUtility.ParseQueryString query
     let dictionary =
