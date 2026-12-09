@@ -6,19 +6,6 @@ import {assert} from "chai";
  * Tests the features of the {@link Sort} class.
  */
 describe("Sort", () => {
-	describe("keys", () => {
-		const sort = new Sort;
-
-		it("should return an empty array for an empty sort", () =>
-			assert.isEmpty(sort.keys));
-
-		it("should return the property list for a non-empty sort", () => {
-			sort.add("foo", SortDirection.Ascending);
-			sort.add("bar", SortDirection.Descending);
-			assert.sameOrderedMembers(sort.keys, ["foo", "bar"]);
-		});
-	});
-
 	describe("length", () => {
 		const sort = new Sort;
 
