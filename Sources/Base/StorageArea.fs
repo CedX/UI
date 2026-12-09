@@ -1,6 +1,8 @@
 namespace Belin.UI
 
+open System.Text.Json.Serialization
+
 /// Identifies the web storage area.
 type StorageArea =
-  | Local
-  | Session
+  | [<JsonPropertyName "Local">] Local
+  | [<JsonPropertyName "Session">] Session

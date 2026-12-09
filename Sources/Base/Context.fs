@@ -1,13 +1,14 @@
 namespace Belin.UI
 
 open System.Runtime.CompilerServices
+open System.Text.Json.Serialization
 
 /// Defines contextual modifiers.
 type Context =
-  | Danger
-  | Warning
-  | Info
-  | Success
+  | [<JsonPropertyName "Danger">] Danger
+  | [<JsonPropertyName "Warning">] Warning
+  | [<JsonPropertyName "Info">] Info
+  | [<JsonPropertyName "Success">] Success
 
 /// Provides extension members for contextual modifiers.
 [<AutoOpen>]
@@ -30,10 +31,10 @@ module ContextExtensions =
 [<Extension>]
 type ContextExtensions =
 
-  /// The CSS class of this context.
+  /// Gets the CSS class of the specified context.
   [<Extension>]
   static member CssClass(this: Context) = this.CssClass
 
-  /// The icon corresponding to this context.
+  /// Gets the icon corresponding to the specified context.
   [<Extension>]
   static member Icon(this: Context) = this.Icon
