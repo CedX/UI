@@ -2,6 +2,7 @@ namespace Belin.UI
 
 open System
 open System.Globalization
+open System.Runtime.CompilerServices
 
 /// Provides extension members for dates and times.
 [<AutoOpen>]
@@ -13,3 +14,15 @@ module DateTimeExtensions =
 
     /// The ISO week number corresponding to this date.
     member this.WeekOfYear: int = ISOWeek.GetWeekOfYear this
+
+/// Provides extension members for dates and times.
+[<Extension>]
+type StringExtensions =
+
+  /// Gets the quarter corresponding to the specified date.
+  [<Extension>]
+  static member Quarter(this: DateTime) = this.Quarter
+
+  /// Gets the ISO week number corresponding to the specified date.
+  [<Extension>]
+  static member WeekOfYear(this: DateTime) = this.WeekOfYear
