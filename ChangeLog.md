@@ -4,6 +4,7 @@
 - Added support for [F#](https://learn.microsoft.com/en-us/dotnet/csharp).
 - Dropped support for [PowerShell](https://learn.microsoft.com/en-us/powershell).
 - Restored the [ASP.NET](https://learn.microsoft.com/en-us/aspnet/core) components.
+- Switched to a year-based versioning.
 
 ## Version [0.40.0](https://github.com/CedX/UI/compare/v0.39.1...v0.40.0)
 - Removed all aliases.
