@@ -56,14 +56,18 @@ type Sort([<ParamArray>] properties: SortedProperty array) =
   member this.Contains(property: string): bool =
     this.Exists(findByProperty property)
 
-  /// Gets the icon corresponding to the specified property.
-  member this.GetIcon(property: string) =
+  /// Gets the direction corresponding to the specified property.
+  member this.GetDirection(property: string): SortDirection option =
     match this.Find(findByProperty property) with
-    | Null -> "swap_vert"
-    | NonNull sortedProperty ->
-      match sortedProperty.Direction with
-      | Ascending -> "arrow_upward"
-      | Descending -> "arrow_downward"
+    | Null -> None
+    | NonNull sortedProperty -> Some sortedProperty.Direction
+
+  /// Gets the icon corresponding to the specified property.
+  member this.GetIcon(property: string): string =
+    match this.GetDirection property with
+    | None -> "swap_vert"
+    | Some Ascending -> "arrow_upward"
+    | Some Descending -> "arrow_downward"
 
   /// Returns the index of the property with the specified name.
   member this.IndexOf(property: string): int =

@@ -18,17 +18,17 @@ type SortTests() =
     let sort = Sort { Property = "ID"; Direction = Descending }
     sort.Count |> Should.be 1
 
-    let sortedPorperty = Seq.head sort
-    sortedPorperty.Property |> Should.be "ID"
-    sortedPorperty.Direction |> Should.be Descending
+    let sortedProperty = Seq.head sort
+    sortedProperty.Property |> Should.be "ID"
+    sortedProperty.Direction |> Should.be Descending
 
     // It should create a collection from a list of sorted properties.
-    let sort = Sort({ Property = "ID"; Direction = Descending }, { Property = "Name"; Direction = Ascending})
+    let sort = Sort({ Property = "ID"; Direction = Descending }, { Property = "Name"; Direction = Ascending })
     sort.Count |> Should.be 2
 
-    let sortedPorperty = Seq.last sort
-    sortedPorperty.Property |> Should.be "Name"
-    sortedPorperty.Direction |> Should.be Ascending
+    let sortedProperty = Seq.last sort
+    sortedProperty.Property |> Should.be "Name"
+    sortedProperty.Direction |> Should.be Ascending
 
     // It should create a collection from a sequence of order-like arguments.
     let sort = Sort ["FirstName", Ascending; "LastName", Descending]
@@ -46,12 +46,12 @@ type SortTests() =
     let sort = Sort ["ID", Descending; "Name", Ascending]
 
     // It should return the sorted property with the specified name.
-    let sortedPorperty = sort["ID"]
-    sortedPorperty.Property |> Should.be "ID"
-    sortedPorperty.Direction |> Should.be Descending
-    sort[0] |> Should.be sortedPorperty
+    let sortedProperty = sort["ID"]
+    sortedProperty.Property |> Should.be "ID"
+    sortedProperty.Direction |> Should.be Descending
+    sort[0] |> Should.be sortedProperty
 
-    // It should throw an error if the specified column does not exist.
+    // It should throw an error if the specified property does not exist.
     Should.throw<KeyNotFoundException> (fun () -> sort["foo"] |> ignore<SortedProperty>)
 
   [<TestMethod>]
@@ -59,15 +59,15 @@ type SortTests() =
     let sort = Sort()
     Should.beEmpty sort
 
-    let parameter = sort.Add("Name1", Descending)
+    let sortedProperty = sort.Add("Name1", Descending)
     sort.Count |> Should.be 1
-    parameter.Property |> Should.be "Name1"
-    parameter.Direction |> Should.be Descending
+    sortedProperty.Property |> Should.be "Name1"
+    sortedProperty.Direction |> Should.be Descending
 
-    let parameter = sort.Add "Name2"
+    let sortedProperty = sort.Add "Name2"
     sort.Count |> Should.be 2
-    parameter.Property |> Should.be "Name2"
-    parameter.Direction |> Should.be Ascending
+    sortedProperty.Property |> Should.be "Name2"
+    sortedProperty.Direction |> Should.be Ascending
 
   [<TestMethod>]
   member _.Contains() =
@@ -75,6 +75,13 @@ type SortTests() =
     sort.Contains "Key" |> Should.beTrue
     sort.Contains "KEY" |> Should.beFalse
     sort.Contains "foo" |> Should.beFalse
+
+  [<TestMethod>]
+  member _.GetDirection() =
+    let sort = Sort ["ID", Descending; "Name", Ascending]
+    sort.GetDirection "ID" |> Should.be (Some Descending)
+    sort.GetDirection "Name" |> Should.be (Some Ascending)
+    sort.GetDirection "foo" |> Should.be None
 
   [<TestMethod>]
   member _.GetIcon() =
@@ -105,7 +112,7 @@ type SortTests() =
     sort.RemoveAt "ID"
     Should.beEmpty sort
 
-    // It should throw an error if the specified column does not exist.
+    // It should throw an error if the specified property does not exist.
     let sort = Sort ["ID", Descending; "Name", Ascending]
     Should.throw<KeyNotFoundException> (fun () -> sort.RemoveAt "foo")
 

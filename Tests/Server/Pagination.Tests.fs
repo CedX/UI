@@ -2,7 +2,6 @@ namespace Belin.UI
 
 open Belin.Should
 open Microsoft.VisualStudio.TestTools.UnitTesting
-open System.Web
 
 /// Tests the features of the `Pagination` class.
 [<TestClass>]
@@ -16,18 +15,18 @@ type PaginationTests() =
   [<TestMethod>]
   member _.HasNextPage() =
     // It should return `false` if there is no next page.
-    Pagination().HasNextPage |> Should.beFalse
+    Should.beFalse (Pagination().HasNextPage)
 
     // It should return `true` if a next page exists.
-    Pagination(CurrentPageIndex = 2, TotalItemCount = 123).HasNextPage |> Should.beTrue
+    Should.beTrue (Pagination(CurrentPageIndex = 2, TotalItemCount = 123).HasNextPage)
 
   [<TestMethod>]
   member _.HasPreviousPage() =
     // It should return `false` if there is no previous page.
-    Pagination().HasPreviousPage |> Should.beFalse
+    Should.beFalse (Pagination().HasPreviousPage)
 
     // It should return `true` if a previous page exists.
-    Pagination(CurrentPageIndex = 5).HasPreviousPage |> Should.beTrue
+    Should.beTrue (Pagination(CurrentPageIndex = 5).HasPreviousPage)
 
   [<TestMethod>]
   member _.ItemsPerPage() =
