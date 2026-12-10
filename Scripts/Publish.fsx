@@ -13,6 +13,7 @@ startProcess "git" $"push origin v{Version}"
 
 writeOutput "Publishing the package..."
 startProcess "dotnet" "pack --no-build --output Temp/NuGet"
+startProcess "pwsh" "-Command npm login"
 startProcess "pwsh" "-Command npm publish"
 
 let apiKey = Environment.GetEnvironmentVariable "NUGET_API_KEY"
