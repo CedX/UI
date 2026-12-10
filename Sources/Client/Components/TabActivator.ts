@@ -32,7 +32,7 @@ export class TabActivator extends HTMLElement {
 		return Math.max(0, Math.min(this.tabs.length - 1, Number.isNaN(index) ? 0 : index));
 	}
 	set activeTabIndex(value: number) {
-		this.storage.setItem(this.storageKey, value.toString());
+		this.storage.setItem(this.storageKey, String(value));
 	}
 
 	/**

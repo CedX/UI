@@ -103,7 +103,7 @@ export class Pagination {
 		if (typeof query == "string") query = new URLSearchParams(query);
 
 		const parseInt = (key: string, defaultValue: number): number => {
-			const value = Number(query.get(key) ?? defaultValue.toString());
+			const value = Number(query.get(key) ?? String(defaultValue));
 			return Number.isNaN(value) ? defaultValue : value;
 		};
 

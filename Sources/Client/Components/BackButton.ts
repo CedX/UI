@@ -18,7 +18,7 @@ export class BackButton extends HTMLElement {
 		return Math.max(0, Number.isNaN(value) ? 1 : value);
 	}
 	set steps(value: number) {
-		this.setAttribute("steps", value.toString());
+		this.setAttribute("steps", String(value));
 	}
 
 	/**

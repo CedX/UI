@@ -140,7 +140,7 @@ export class Toast extends HTMLElement {
 		return new Intl.Locale(value.trim() || navigator.language);
 	}
 	set culture(value: Intl.Locale) {
-		this.setAttribute("culture", value.toString());
+		this.setAttribute("culture", String(value));
 	}
 
 	/**
@@ -151,7 +151,7 @@ export class Toast extends HTMLElement {
 		return Math.max(0, Number.isNaN(value) ? 5_000 : value);
 	}
 	set delay(value: number) {
-		this.setAttribute("delay", value.toString());
+		this.setAttribute("delay", String(value));
 	}
 
 	/**
@@ -323,7 +323,7 @@ export class Toast extends HTMLElement {
 	 */
 	#updateDelay(value: number): void {
 		const delay = Math.max(0, Number.isNaN(value) ? 5_000 : value);
-		(this.firstElementChild! as HTMLElement).dataset.bsDelay = delay.toString();
+		(this.firstElementChild! as HTMLElement).dataset.bsDelay = String(delay);
 	}
 
 	/**

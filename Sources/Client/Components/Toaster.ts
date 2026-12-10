@@ -89,7 +89,7 @@ export class Toaster extends HTMLElement {
 		return new Intl.Locale(value.trim() || navigator.language);
 	}
 	set culture(value: Intl.Locale) {
-		this.setAttribute("culture", value.toString());
+		this.setAttribute("culture", String(value));
 	}
 
 	/**
@@ -100,7 +100,7 @@ export class Toaster extends HTMLElement {
 		return Math.max(0, Number.isNaN(value) ? 5_000 : value);
 	}
 	set delay(value: number) {
-		this.setAttribute("delay", value.toString());
+		this.setAttribute("delay", String(value));
 	}
 
 	/**
