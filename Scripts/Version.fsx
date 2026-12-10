@@ -5,7 +5,7 @@ open Tools
 
 writeOutput "Updating the version number in the sources..."
 let pattern = Regex @"<Version>\d+(\.\d+){2}</Version>"
-for file in Directory.EnumerateFiles(".", "*.fsproj", SearchOption.AllDirectories) do
+for file in Directory.EnumerateFiles(".", "*.*sproj", SearchOption.AllDirectories) do
   File.ReadAllText file
   |> fun contents -> pattern.Replace(contents, $"<Version>{Version}</Version>")
   |> fun contents -> File.WriteAllText(file, contents)
