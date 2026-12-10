@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-	Gets the `htmx` attributes that disable swapping for the specified HTTP status codes.
+	TODO Gets the `htmx` attributes that disable swapping for the specified HTTP status codes.
 .INPUTS
 	The HTTP status codes for which to disable the swap.
 .OUTPUTS
@@ -36,7 +36,7 @@ function Disable-Swap {
 
 <#
 .SYNOPSIS
-	Sets an `HX-Location` header on the HTTP response.
+	TODO Sets an `HX-Location` header on the HTTP response.
 .INPUTS
 	The path of the page's location.
 #>
@@ -73,7 +73,7 @@ function Send-Location {
 
 <#
 .SYNOPSIS
-	Sets an `HX-Trigger` header on the HTTP response.
+	TODO Sets an `HX-Trigger` header on the HTTP response.
 .INPUTS
 	The client-side events to trigger.
 #>

@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-	Sets an HTTP header on the response, triggering the display of a message box in the browser.
+	TODO Sets an HTTP header on the response, triggering the display of a message box in the browser.
 #>
 function Show-DialogBox {
 	[CmdletBinding()]

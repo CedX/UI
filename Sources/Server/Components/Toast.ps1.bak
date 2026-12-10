@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-	Sets an HTTP header on the response, triggering the display of a notification in the browser.
+	TODO Sets an HTTP header on the response, triggering the display of a notification in the browser.
 #>
 function Show-Toast {
 	[CmdletBinding()]
