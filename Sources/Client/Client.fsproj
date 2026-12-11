@@ -22,7 +22,6 @@
 		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
 		<AssemblyName>Belin.UI.Client</AssemblyName>
 		<GenerateDocumentationFile>true</GenerateDocumentationFile>
-		<HotReloadAutoRestart>true</HotReloadAutoRestart>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
 		<OutDir>../../Binaries</OutDir>
