@@ -40,15 +40,17 @@ export class ShareButton extends HTMLElement {
 	 */
 	async share(event: Event): Promise<void> {
 		event.preventDefault();
+
 		const url = this.url.href;
-		if (typeof navigator.canShare == "function" && navigator.canShare({url})) return navigator.share({url});
+		if (typeof navigator.canShare == "function" && navigator.canShare({url})) await navigator.share({url});
+		else {
+			const message = html`
+				Le lien suivant a été copié dans le presse-papiers :<br>
+				<a class="text-break" href="${url}" target="_blank">${url}</a>`;
 
-		const message = html`
-			Le lien suivant a été copié dans le presse-papiers :<br>
-			<a class="text-break" href="${url}" target="_blank">${url}</a>`;
-
-		await navigator.clipboard.writeText(url);
-		await document.body.querySelector("dialog-box")?.alert(Context.Info, this.caption, message);
+			await navigator.clipboard.writeText(url);
+			await document.body.querySelector("dialog-box")?.alert(Context.Info, this.caption, message);
+		}
 	}
 }
 
