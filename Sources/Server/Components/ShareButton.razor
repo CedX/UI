@@ -1,0 +1,31 @@
+@namespace Belin.UI.Components
+
+<share-button caption="@Caption" class="@CssClass" url="@Url" onClick="this.share(event)">
+	@ChildContent
+</share-button>
+
+@code {
+	/// <summary>
+	/// The child content.
+	/// </summary>
+	[Parameter]
+	public RenderFragment? ChildContent { get; set; }
+
+	/// <summary>
+	/// The caption of the dialog box displayed when the Web Share API is not supported.
+	/// </summary>
+	[Parameter]
+	public string Caption { get; set => field = value.Trim(); } = "Partager le lien";
+
+	/// <summary>
+	/// The CSS class string to apply to the underlying element.
+	/// </summary>
+	[Parameter]
+	public string CssClass { get; set; } = "";
+
+	/// <summary>
+	/// The URL of the link to share.
+	/// </summary>
+	[Parameter]
+	public Uri? Url { get; set; }
+}
