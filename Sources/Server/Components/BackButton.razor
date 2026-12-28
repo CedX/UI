@@ -15,7 +15,7 @@
 	/// The CSS class string to apply to the underlying element.
 	/// </summary>
 	[Parameter]
-	public string CssClass { get; set; } = "";
+	public string CssClass { get; set => field = value.Trim(); } = "";
 
 	/// <summary>
 	/// The number of pages to go back.
