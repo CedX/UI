@@ -1,5 +1,9 @@
 # Changelog
 
+## Version [2027.1.0](https://github.com/CedX/UI/compare/v2026.12.0...v2027.1.0)
+- Added the `CssClass` property to the `ActionBar`, `BackButton` and `OfflineIndicator` components.
+- Added the `ShareButton` component.
+
 ## Version [2026.12.0](https://github.com/CedX/UI/compare/v0.40.0...v2026.12.0)
 - Added support for [F#](https://learn.microsoft.com/en-us/dotnet/csharp).
 - Dropped support for [PowerShell](https://learn.microsoft.com/en-us/powershell).
