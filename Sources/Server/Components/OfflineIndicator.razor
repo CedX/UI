@@ -1,6 +1,6 @@
 @namespace Belin.UI.Components
 
-<offline-indicator class="@(Fade ? "fade" : "") @(Open ? "show" : "hide")" fade="@Fade" open="@Open">
+<offline-indicator class="@(Fade ? "fade" : "") @(Open ? "show" : "hide") @CssClass" fade="@Fade" open="@Open">
 	@ChildContent
 </offline-indicator>
 
@@ -10,6 +10,12 @@
 	/// </summary>
 	[Parameter]
 	public RenderFragment? ChildContent { get; set; }
+
+	/// <summary>
+	/// The CSS class string to apply to the underlying element.
+	/// </summary>
+	[Parameter]
+	public string CssClass { get; set => field = value.Trim(); } = "";
 
 	/// <summary>
 	/// Value indicating whether to apply a transition.
