@@ -1,6 +1,6 @@
 @namespace Belin.UI.Components
 
-<back-button onClick="this.goBack(event)" steps="@Steps">
+<back-button class="@CssClass" steps="@Steps" onClick="this.goBack(event)">
 	@ChildContent
 </back-button>
 
@@ -10,6 +10,12 @@
 	/// </summary>
 	[Parameter]
 	public RenderFragment? ChildContent { get; set; }
+
+	/// <summary>
+	/// The CSS class string to apply to the underlying element.
+	/// </summary>
+	[Parameter]
+	public string CssClass { get; set; } = "";
 
 	/// <summary>
 	/// The number of pages to go back.
